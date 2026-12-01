@@ -186,10 +186,10 @@ pytest -q
 
 The tests use stand-ins for the models, so they do not measure search or answer quality.
 
-## Docker and CI (not tested)
+## Docker and CI
 
-The repository includes a `Dockerfile` for the API and a GitHub Actions workflow. **Neither has been
-run for this project.**
+The GitHub Actions workflow (lint and tests) passed on commit `12de217` on 2026-12-01.
+**The `Dockerfile` for the API has not been built or run.**
 
 The image does not contain the data, so build the chunks and index first, then mount `data/`:
 
