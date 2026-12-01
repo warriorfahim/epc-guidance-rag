@@ -11,3 +11,4 @@ rag_demo/
 .env
 build-epc-guidance-rag.md
 extract_files.py
+CLAUDE.md
