@@ -1,0 +1,7 @@
+Model: BAAI/bge-small-en-v1.5, chunks: data/chunks.jsonl, index: data/index.faiss
+Search mode: hybrid
+Hit@1: 0.82
+Hit@3: 0.95
+Hit@5: 1.00
+
+Missed at k=5: 0 of 40

@@ -1,0 +1,21 @@
+40 of 40 questions have an answer_text in eval/answer_spans.csv
+Model: BAAI/bge-small-en-v1.5, chunks: data/chunks.jsonl, index: data/index.faiss
+Search mode: hybrid
+Checked 40 questions; answer phrase not found in any chunk for 0
+Chunk-Hit@1: 0.65
+Chunk-Hit@3: 0.85
+Chunk-Hit@5: 0.90
+
+Answering chunk not in the top 5: 4 of 40
+- What is the current minimum EPC rating for letting a domestic private rented property?
+    answering chunk(s): domestic-private-rented-property-minimum-energy-efficiency-standard-landlord-gui.txt#1
+    got: non-domestic-private-rented-property-minimum-energy-efficiency-standard-landlord.txt#0, domestic-private-rented-property-minimum-energy-efficiency-standard-landlord-gui.txt#0, non-domestic-private-rented-property-minimum-energy-efficiency-standard-landlord.txt#2, domestic-private-rental-sector-minimum-energy-efficiency-standards-enforcement.txt#1, guidance-on-prs-exemptions-and-exemptions-register-evidence-requirements.txt#2
+- Who enforces the minimum energy efficiency standard for non-domestic rented property?
+    answering chunk(s): non-domestic-private-rented-property-minimum-energy-efficiency-standard-landlord.txt#15
+    got: domestic-private-rental-sector-minimum-energy-efficiency-standards-enforcement.txt#1, domestic-private-rented-property-minimum-energy-efficiency-standard-landlord-gui.txt#0, non-domestic-private-rented-property-minimum-energy-efficiency-standard-landlord.txt#0, domestic-private-rental-sector-minimum-energy-efficiency-standards-enforcement.txt#0, domestic-private-rental-sector-minimum-energy-efficiency-standards-enforcement.txt#3
+- Under the planned EPC reforms, at what point will an EPC be required when selling or letting a property?
+    answering chunk(s): reforms-to-the-energy-performance-of-buildings-regime-partial-government-respons.txt#24
+    got: guidance-on-prs-exemptions-and-exemptions-register-evidence-requirements.txt#1, a-guide-to-energy-performance-certificates-for-the-construction-sale-and-let-of-.txt#11, non-domestic-private-rented-property-minimum-energy-efficiency-standard-landlord.txt#5, a-guide-to-energy-performance-certificates-for-the-construction-sale-and-let-of-.txt#3, reforms-to-the-energy-performance-of-buildings-regime-partial-government-respons.txt#2
+- Which public buildings need a Display Energy Certificate?
+    answering chunk(s): a-guide-to-display-energy-certificates-and-advisory-reports-for-public-buildings.txt#2
+    got: energy-performance-of-buildings-certificates-notes-and-definitions.txt#0, non-domestic-private-rented-property-minimum-energy-efficiency-standard-landlord.txt#17, a-guide-to-display-energy-certificates-and-advisory-reports-for-public-buildings.txt#0, energy-performance-certificate-commercial-property.txt#0, a-guide-to-display-energy-certificates-and-advisory-reports-for-public-buildings.txt#3
