@@ -1,0 +1,9 @@
+Model: BAAI/bge-small-en-v1.5, chunks: data/chunks.jsonl, index: data/index.faiss
+Hit@1: 0.85
+Hit@3: 0.95
+Hit@5: 0.97
+
+Missed at k=5: 1 of 40
+- Under the planned EPC reforms, at what point will an EPC be required when selling or letting a property?
+    expected: reforms-to-the-energy-performance-of-buildings-regime-partial-government-respons.txt
+    got:      a-guide-to-energy-performance-certificates-for-the-construction-sale-and-let-of-.txt, a-guide-to-energy-performance-certificates-for-the-construction-sale-and-let-of-.txt, a-guide-to-energy-performance-certificates-for-the-construction-sale-and-let-of-.txt, domestic-private-rented-property-minimum-energy-efficiency-standard-landlord-gui.txt, a-guide-to-energy-performance-certificates-for-the-construction-sale-and-let-of-.txt
