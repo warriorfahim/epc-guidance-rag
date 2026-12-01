@@ -49,7 +49,12 @@ def default_generate():
 
 def create_app(retriever_factory=Retriever, generate_factory=default_generate) -> FastAPI:
     """Build the app. Tests pass fakes so that no model, index or LLM is needed."""
-    app = FastAPI(title="Document search RAG demo", description="Check answers against the sources.")
+    app = FastAPI(
+        title="EPC guidance RAG",
+        description="Answers questions from selected GOV.UK pages on Energy Performance "
+        "Certificates (EPCs) and minimum energy efficiency standards. Demo only, not legal or "
+        "professional advice; check the current GOV.UK guidance.",
+    )
     get_retriever = lru_cache(maxsize=1)(retriever_factory)  # load once, on the first question
 
     @app.get("/health")

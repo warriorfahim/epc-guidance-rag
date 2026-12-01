@@ -12,14 +12,17 @@ from ragdemo.answer import answer
 from ragdemo.llm import BACKENDS, make_generate
 from ragdemo.retrieve import Retriever
 
-st.title("Document search")
-st.caption("Demo. Check answers against the sources.")
+st.title("EPC guidance search")
+st.caption("Searches selected GOV.UK pages on Energy Performance Certificates (EPCs) and "
+           "minimum energy efficiency standards. Check answers against the sources.")
+st.caption("Contains public sector information licensed under the Open Government Licence v3.0.")
+st.warning("Demo only, not legal or professional advice; check the current GOV.UK guidance.")
 
 default_backend = os.environ.get("LLM_BACKEND", "ollama").lower()
 if os.environ.get("PUBLIC_DEMO") == "1":
     backend = "openrouter"
-    st.info("Personal project. Questions are sent "
-            "to a third-party AI service, so don't enter personal information.")
+    st.info("Personal project. Your question and passages from the GOV.UK pages are sent "
+            "to a third-party AI service (OpenRouter), so don't enter personal information.")
 else:
     backend = st.sidebar.selectbox(
         "LLM backend",
@@ -34,12 +37,13 @@ def get_retriever() -> Retriever:
     return Retriever()
 
 
-question = st.text_input("Ask a question about the documents", max_chars=500)
+question = st.text_input("Ask a question about EPCs or minimum energy efficiency standards",
+                         max_chars=500)
 if question:
     hits = get_retriever().search(question, k=3)
     st.subheader("Answer")
     try:
-        cap = 1500 if backend == "openrouter" else 400  # OpenRouter reasoning tokens count towards the cap; all 24 checked replies finished at 1500
+        cap = 1500 if backend == "openrouter" else 400  # higher: OpenRouter reasoning tokens count towards the cap
         st.write(answer(question, hits, make_generate(backend, max_tokens=cap)))
     except Exception as exc:  # noqa: BLE001 - show any backend failure in the UI
         st.error(f"Could not get an answer from the LLM: {exc}")

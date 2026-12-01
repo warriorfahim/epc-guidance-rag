@@ -2,8 +2,14 @@
 from collections.abc import Callable
 
 SYSTEM_RULES = (
+    "You answer questions about GOV.UK guidance on Energy Performance Certificates (EPCs) "
+    "and minimum energy efficiency standards. "
     "Answer the question using ONLY the numbered sources below. "
     "Cite sources like [1] after each claim. "
+    "Keep rules that apply now separate from changes that are proposed or start later: "
+    "if a source describes something as proposed, planned or starting on a future date, say so "
+    "and give any date it states. "
+    "If sources give different figures or dates, report each one with its citation. "
     "If the sources do not contain the answer, say you cannot answer from the provided documents."
 )
 
