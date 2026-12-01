@@ -177,6 +177,11 @@ python -m ragdemo.answer_check --sample 30 --out results/answer_check_new.md
   source on any topic.
 - **Speed:** answers from the local model can be slow.
 
+## Licence
+
+The code is released under the [MIT licence](LICENSE). The GOV.UK pages it searches are not covered
+by it: they are under the Open Government Licence v3.0 (see [Documents](#documents)).
+
 ## Tests
 
 ```powershell
