@@ -9,6 +9,7 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from ragdemo.answer import answer
+from ragdemo.bootstrap import ensure_data
 from ragdemo.llm import BACKENDS, make_generate
 from ragdemo.retrieve import Retriever
 
@@ -32,15 +33,22 @@ else:
     )
 
 
-@st.cache_resource
+@st.cache_resource(show_spinner="First start: downloading the GOV.UK pages and building the "
+                                "search index. This can take a few minutes.")
 def get_retriever() -> Retriever:
+    ensure_data()  # does nothing when data/chunks.jsonl and data/index.faiss already exist
     return Retriever()
 
 
 question = st.text_input("Ask a question about EPCs or minimum energy efficiency standards",
                          max_chars=500)
 if question:
-    hits = get_retriever().search(question, k=3)
+    try:
+        retriever = get_retriever()
+    except Exception as exc:  # noqa: BLE001 - show any set-up failure in the UI
+        st.error(f"Could not prepare the search index: {exc}")
+        st.stop()
+    hits = retriever.search(question, k=3)
     st.subheader("Answer")
     try:
         cap = 1500 if backend == "openrouter" else 400  # higher: OpenRouter reasoning tokens count towards the cap
