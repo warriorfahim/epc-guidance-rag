@@ -188,7 +188,7 @@ The tests use stand-ins for the models, so they do not measure search or answer 
 
 ## Docker and CI
 
-The GitHub Actions workflow (lint and tests) passed on commit `12de217` on 2026-12-01.
+The GitHub Actions workflow (lint and tests) passed on commit `4213ea7` on 2026-12-01.
 **The `Dockerfile` for the API has not been built or run.**
 
 The image does not contain the data, so build the chunks and index first, then mount `data/`:
