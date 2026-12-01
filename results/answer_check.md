@@ -22,7 +22,7 @@ The provided documents do not specify a minimum EPC rating for domestic private 
 - Correct? (yes/no/partly): no
 - Grounded in the sources? (yes/no): no
 - Citations point to the right source? (yes/no): no
-- Notes: Refused although the answer (E) was in the context: retrieved [3] (exemptions guidance, chunk 6) says the minimum is EPC E and applies to domestic and non-domestic property. The claim that [3] gives no domestic minimum is false. The expected landlord guide chunk was also not retrieved.
+- Notes: Refused although the answer was in the context: retrieved [3] (exemptions guidance, chunk 6) refers to "the minimum level of energy efficiency (EPC E)" and to the domestic sector, in the context of the exemption for properties where all possible improvements have been made. It gives E only indirectly, but the model's statement that [3] does not provide a domestic minimum is misleading. The model also called the information specific to non-domestic property, which it is not. The expected landlord guide chunk was not retrieved.
 
 ### 2. What does the cost of an EPC for business premises depend on?
 
