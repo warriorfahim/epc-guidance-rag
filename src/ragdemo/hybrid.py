@@ -1,7 +1,6 @@
 """Keyword (BM25) scoring and rank fusion for hybrid search. Standard library only.
 
-The settings below are the ones fixed in docs/evaluation.md ("Hybrid search: decision rule")
-before any run, and are not tuned.
+The settings below have not been tuned in this project.
 """
 import math
 import re

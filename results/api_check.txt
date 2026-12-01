@@ -1,0 +1,16 @@
+API check, run on 2026-12-01
+GET /health -> 200 {"status":"ok"}
+GET /docs -> 200
+GET /openapi.json -> 200; title 'EPC guidance RAG'; paths ['/ask', '/health']
+
+POST /ask (evaluation question 1) -> 200 in 99.6s
+question: What is the current minimum EPC rating for letting a domestic private rented property?
+llm_used: True
+answer: The provided sources do not contain specific information about the minimum EPC rating for domestic private rented properties. Therefore, I cannot answer this question based on the given documents. [1] and [3] focus on non-domestic properties, while [2] mentions that the regulations apply to non-domestic rented properties that are legally required to have an EPC but does not specify a minimum EPC rating for domestic properties.
+  [1] non-domestic-private-rented-property-minimum-energy-efficiency-standard-landlord.txt chunk 0 score 0.84
+  [2] non-domestic-private-rented-property-minimum-energy-efficiency-standard-landlord.txt chunk 1 score 0.82
+  [3] guidance-on-prs-exemptions-and-exemptions-register-evidence-requirements.txt chunk 6 score 0.81
+
+POST /ask blank question -> 422
+POST /ask 501-character question -> 422
+POST /ask k=11 -> 422
