@@ -5,8 +5,8 @@ ENV PYTHONUNBUFFERED=1 HF_HOME=/opt/hf
 
 # CPU-only PyTorch first, so sentence-transformers does not pull the much larger GPU build.
 RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements.txt requirements-api.txt ./
+RUN pip install --no-cache-dir -r requirements-api.txt
 
 # Download the embedding model at build time (keep in step with ragdemo.index.DEFAULT_MODEL).
 RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('BAAI/bge-small-en-v1.5')"

@@ -33,8 +33,9 @@ else:
     )
 
 
-@st.cache_resource(show_spinner="First start: downloading the GOV.UK pages and building the "
-                                "search index. This can take a few minutes.")
+@st.cache_resource(show_spinner="Starting up: loading the search index. On a new host this also "
+                                "downloads the GOV.UK pages and builds the index, which can take "
+                                "a few minutes.")
 def get_retriever() -> Retriever:
     ensure_data()  # does nothing when data/chunks.jsonl and data/index.faiss already exist
     return Retriever()
