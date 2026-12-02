@@ -1,5 +1,7 @@
 # EPC guidance RAG
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://epc-guidance-search.streamlit.app)
+
 > **Demo only, not legal or professional advice; check the current GOV.UK guidance.**
 
 Ask questions about GOV.UK guidance on Energy Performance Certificates (EPCs) and minimum energy
