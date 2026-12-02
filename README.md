@@ -7,7 +7,30 @@ efficiency standards. The app finds passages in 11 saved pages, asks a language 
 from those passages only, with numbered citations, and shows the passages used.
 
 It is a personal portfolio project, built by adapting a reused retrieval engine to this subject.
-It runs on one computer and has not been deployed.
+It runs on one computer, and a demo is hosted on Streamlit Community Cloud (see [Live demo](#live-demo)).
+
+## Live demo
+
+**<https://epc-guidance-search.streamlit.app>**
+
+The demo differs from the version measured below, so read it with these points in mind:
+
+- **Different model.** It sends your question and the 3 passages to [OpenRouter](https://openrouter.ai),
+  a third-party service, using a free-tier model (default `baidu/ernie-5.5-flash-preview:free`).
+  The results in this README are for `qwen2.5:7b` on a local Ollama server, so they do not describe
+  the demo. Do not enter personal information.
+- **Not checked at scale.** In one trial question on this path, the main point (minimum EPC E for
+  non-domestic lettings) was right, but the paragraph on exceptions was garbled and partly backwards.
+  No answer-check run was made on the demo.
+- **Slow first visit.** There is no stored index on the host. After a restart or a period of
+  inactivity, the first question downloads the 11 pages from GOV.UK, builds the index, and loads the
+  embedding model, which took about 2.5 minutes on my laptop and may differ on the host. Later
+  questions are quicker. Because the pages are downloaded again, they may differ from the copies
+  measured here if GOV.UK has changed them.
+- **No rate limiting.** Anyone can use it, and the free model's quota can run out, in which case the
+  app shows an error instead of an answer.
+- **Not advice.** The app repeats the warning: demo only, not legal or professional advice; check
+  the current GOV.UK guidance.
 
 ## How it works
 
@@ -22,7 +45,7 @@ proposed or future ones, and say when the sources do not contain the answer. It 
 so: see [Answer check](#answer-check).
 
 The code can also call OpenRouter or Hugging Face, which sends the question and passages to a third
-party. Neither was run in this project.
+party. OpenRouter is used by the live demo. Hugging Face was not run in this project.
 
 ## Documents
 
