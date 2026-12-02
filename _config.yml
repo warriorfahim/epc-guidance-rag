@@ -1,0 +1,18 @@
+theme: jekyll-theme-cayman
+title: EPC guidance RAG
+description: Search GOV.UK guidance on Energy Performance Certificates, with cited answers. Demo only, not legal or professional advice.
+show_downloads: false
+
+# Keep code and build files out of the published site.
+exclude:
+  - src
+  - tests
+  - app.py
+  - Dockerfile
+  - pyproject.toml
+  - requirements.txt
+  - requirements-api.txt
+  - requirements-dev.txt
+  - .github
+  - .dockerignore
+  - .python-version
