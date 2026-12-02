@@ -54,3 +54,42 @@ def test_parse_args_max_tokens():
 
     assert parse_args([]).max_tokens == 400
     assert parse_args(["--max-tokens", "1500"]).max_tokens == 1500
+
+
+def test_describe_backend_argument_beats_environment(monkeypatch):
+    monkeypatch.setenv("LLM_BACKEND", "ollama")
+    assert describe_backend("none") == "none"
+    assert describe_backend("OpenRouter").startswith("openrouter (")
+
+
+def test_parse_args_backend():
+    from ragdemo.answer_check import parse_args
+
+    assert parse_args([]).backend is None
+    assert parse_args(["--backend", "openrouter"]).backend == "openrouter"
+
+
+def test_backend_problem(monkeypatch):
+    from ragdemo.answer_check import backend_problem
+
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.delenv("HF_TOKEN", raising=False)
+    assert "OPENROUTER_API_KEY" in backend_problem("openrouter")
+    assert "HF_TOKEN" in backend_problem("hf")
+    assert backend_problem("none") is None
+    monkeypatch.setenv("OPENROUTER_API_KEY", "x")
+    assert backend_problem("openrouter") is None
+
+
+def test_main_stops_before_running_when_backend_unusable(monkeypatch, tmp_path):
+    import pytest
+
+    from ragdemo import answer_check
+
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.setattr("ragdemo.retrieve.Retriever", lambda **kwargs: object())
+    out = tmp_path / "report.md"
+    with pytest.raises(SystemExit) as exc:
+        answer_check.main(["--backend", "openrouter", "--out", str(out)])
+    assert "OPENROUTER_API_KEY" in str(exc.value)
+    assert not out.exists()

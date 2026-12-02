@@ -6,13 +6,17 @@ results/answer_check.md for you to read and mark.
 
     python -m ragdemo.answer_check                 # 6 out-of-scope + 6 sampled questions
     python -m ragdemo.answer_check --sample 8 --seed 1
-    $env:LLM_BACKEND = "openrouter"                # optional: pick another backend first
+    python -m ragdemo.answer_check --backend openrouter   # needs OPENROUTER_API_KEY; stops if not usable
     python -m ragdemo.answer_check --chunks data/chunks_400.jsonl --index data/index_400.faiss
+
+Without --backend the LLM_BACKEND environment variable is used (default "ollama"), and an unusable
+backend falls back to showing only the grounded prompt.
 """
 import argparse
 import csv
 import os
 import random
+import sys
 import time
 from datetime import date
 from pathlib import Path
@@ -42,17 +46,31 @@ def sample_rows(rows: list[dict], n: int, seed: int = 0) -> list[dict]:
     return picked
 
 
-def describe_backend() -> str:
+def describe_backend(backend: str | None = None) -> str:
     """Name the backend and model that `make_generate()` will use, for the report header."""
     from . import llm
 
-    backend = os.environ.get("LLM_BACKEND", "ollama").lower()
+    backend = (backend or os.environ.get("LLM_BACKEND", "ollama")).lower()
     models = {
         "ollama": os.environ.get("OLLAMA_MODEL") or llm.OLLAMA_MODEL,
         "openrouter": os.environ.get("OPENROUTER_MODEL") or llm.OPENROUTER_DEFAULT_MODEL,
         "hf": os.environ.get("HF_MODEL") or llm.DEFAULT_MODEL,
     }
     return f"{backend} ({models[backend]})" if backend in models else backend
+
+
+def backend_problem(backend: str) -> str | None:
+    """Why the backend cannot be used right now, or None if it can."""
+    from . import llm
+
+    backend = backend.lower()
+    if backend == "openrouter" and not os.environ.get("OPENROUTER_API_KEY"):
+        return "OPENROUTER_API_KEY is not set in this window"
+    if backend == "hf" and not os.environ.get("HF_TOKEN"):
+        return "HF_TOKEN is not set in this window"
+    if backend == "ollama" and not llm.ollama_available():
+        return "Ollama is not running"
+    return None
 
 
 def run_question(question: str, retriever, generate) -> tuple[str, list[dict]]:
@@ -111,6 +129,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--out-of-scope", default="eval/out_of_scope_questions.csv")
     parser.add_argument("--out", default="results/answer_check.md")
     add_model_args(parser, query_prefix=True, mode=True)
+    from .llm import BACKENDS
+    parser.add_argument("--backend", choices=BACKENDS, default=None,
+                        help="LLM backend (default: the LLM_BACKEND variable, else ollama). When given, "
+                             "the run stops if the backend is not usable instead of falling back")
     parser.add_argument("--max-tokens", type=int, default=400,
                         help="cap on each reply's length in tokens (default: 400)")
     parser.add_argument("--delay", type=float, default=0.0,
@@ -124,9 +146,12 @@ def main(argv: list[str] | None = None) -> None:
     from .llm import make_generate
     from .retrieve import Retriever
 
+    if args.backend and (problem := backend_problem(args.backend)):
+        sys.exit(f"--backend {args.backend} cannot be used: {problem}. Nothing was run.")
     retriever = Retriever(chunks_path=args.chunks, index_path=args.index, model_name=args.model,
                           query_prefix=args.query_prefix, mode=args.mode)
-    generate = make_generate(max_tokens=args.max_tokens)
+    generate = make_generate(args.backend, max_tokens=args.max_tokens)
+    print(f"Backend: {describe_backend(args.backend)}")
     items = [("in-scope", r) for r in sample_rows(read_rows(args.eval), args.sample, args.seed)]
     items += [("out-of-scope", r) for r in read_rows(args.out_of_scope)]
 
@@ -141,7 +166,7 @@ def main(argv: list[str] | None = None) -> None:
 
     header = (
         f"# Answer check, run on {date.today().isoformat()}\n\n"
-        f"Top {K} chunks per question. Backend: {describe_backend()}. "
+        f"Top {K} chunks per question. Backend: {describe_backend(args.backend)}. "
         f"Sample seed: {args.seed}. Replies are capped at {args.max_tokens} tokens, "
         f"so long answers may be cut off. If an answer starts with 'No LLM available', "
         f"the backend was not running and this is only the grounded prompt.\n\n"
