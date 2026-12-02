@@ -19,9 +19,13 @@ The demo differs from the version measured below, so read it with these points i
   a third-party service, using a free-tier model (default `baidu/ernie-5.5-flash-preview:free`).
   The results in this README are for `qwen2.5:7b` on a local Ollama server, so they do not describe
   the demo. Do not enter personal information.
-- **Not checked at scale.** In one trial question on this path, the main point (minimum EPC E for
-  non-domestic lettings) was right, but the paragraph on exceptions was garbled and partly backwards.
-  No answer-check run was made on the demo.
+- **Not checked at scale.** No answer-check run was made on the demo. One trial on the live app,
+  asking for the minimum EPC rating for a non-domestic rented property, matched the source on the
+  rating, the dates, the excluded tenancies and the coverage questions. It also said the sources
+  mention no proposed changes, although the page links to "EPC B implementation" (outside the 3
+  passages the model saw). An earlier local trial of the same question with `qwen2.5:7b` on Ollama
+  gave the right rating but a garbled, partly backwards paragraph on exceptions. One trial each says
+  little about either model.
 - **Slow first visit.** There is no stored index on the host. After a restart or a period of
   inactivity, the first question downloads the 11 pages from GOV.UK, builds the index, and loads the
   embedding model, which took about 2.5 minutes on my laptop and may differ on the host. Later
