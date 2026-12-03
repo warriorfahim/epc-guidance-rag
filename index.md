@@ -2,6 +2,9 @@
 title: EPC guidance RAG
 ---
 
+> **Independent personal project. Not a government website and not affiliated with or endorsed by
+> GOV.UK or any government body.** It never asks for payments or login details.
+
 **Try it:** the demo below is the live app. It can take a few minutes to start if it has been idle.
 If it does not load, [open it in a new tab](https://epc-guidance-search.streamlit.app){:target="_blank" rel="noopener"}.
 

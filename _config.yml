@@ -1,6 +1,6 @@
 theme: jekyll-theme-cayman
 title: EPC guidance RAG
-description: Search GOV.UK guidance on Energy Performance Certificates, with cited answers. Demo only, not legal or professional advice.
+description: Personal portfolio demo about Energy Performance Certificate guidance. Not a government website.
 show_downloads: false
 
 # Keep code and build files out of the published site.
