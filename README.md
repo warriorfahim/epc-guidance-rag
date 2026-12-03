@@ -21,8 +21,9 @@ The demo differs from the version measured below, so read it with these points i
   a third-party service, using a free-tier model (default `baidu/ernie-5.5-flash-preview:free`).
   The results in this README are for `qwen2.5:7b` on a local Ollama server, so they do not describe
   the demo. Do not enter personal information.
-- **Not checked at scale.** No answer-check run was made on the demo. One trial on the live app,
-  asking for the minimum EPC rating for a non-domestic rented property, matched the source on the
+- **Lightly checked.** One answer-check run with the demo's default model is reported
+  [below](#answer-check-with-the-demos-model): 19 questions, one run. It is not a test of the live
+  app itself. One trial on the live app, asking for the minimum EPC rating for a non-domestic rented property, matched the source on the
   rating, the dates, the excluded tenancies and the coverage questions. It also said the sources
   mention no proposed changes, although the page links to "EPC B implementation" (outside the 3
   passages the model saw). An earlier local trial of the same question with `qwen2.5:7b` on Ollama
@@ -180,6 +181,30 @@ The two failures:
 This is a small sample from a single run, and the marking was not independent of AI. Full answers
 and notes: [answer_check.md](results/answer_check.md).
 
+### Answer check with the demo's model
+
+The same 19 questions and the same retrieval, but the answers came from the free OpenRouter model
+that the live demo uses by default (`baidu/ernie-5.5-flash-preview:free`), with a 1500-token cap
+instead of 400. The marks were drafted by an AI assistant (Claude) and then reviewed by me.
+
+| | `qwen2.5:7b` (Ollama) | Free OpenRouter model |
+| --- | --- | --- |
+| Answerable: correct (of 11) | 9 | 10 |
+| Answerable: grounded in the sources | 9 | 11 |
+| Answerable: citations point to the right source | 9 | 11 |
+| Out of scope: said the sources do not contain the answer (of 8) | 8 | 8 |
+| Out of scope: added facts from outside the sources | 0 | 0 |
+
+The one failure was **who enforces the non-domestic standard**: the model said the sources do not
+say, because the passage naming Local Weights and Measures Authorities was not among the 3 retrieved.
+On the minimum rating for domestic lettings, this model gave E from the exemptions guidance, where
+`qwen2.5:7b` refused.
+
+With 11 answerable questions and one run each, the difference between the models is one or two
+questions and should not be read as one model being better. Each model got a different token cap, the
+marking was not independent of AI, and the live app may behave differently. Full answers and notes:
+[answer_check_openrouter.md](results/answer_check_openrouter.md).
+
 ### Repeat the checks
 
 ```powershell
@@ -188,6 +213,8 @@ python -m ragdemo.chunk_check
 python -m ragdemo.chunk_check --mode hybrid
 python -m ragdemo.evaluate --mode hybrid --misses
 python -m ragdemo.answer_check --sample 30 --out results/answer_check_new.md
+# the demo's model: needs OPENROUTER_API_KEY; stops at once if it is not set
+python -m ragdemo.answer_check --backend openrouter --sample 30 --delay 10 --max-tokens 1500 --out results/answer_check_openrouter_new.md
 ```
 
 `answer_check` takes at most one question per page, so `--sample 30` selects 11 here. Use a new
