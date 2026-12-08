@@ -54,6 +54,9 @@ independent of AI.
 - `qwen2.5:7b` failures: minimum EPC rating for domestic lettings (expected page not in the top 3;
   the model said it could not answer) and who enforces the non-domestic standard (the model guessed
   local authorities).
+- Citation rule: a citation counted as right when the answer mainly cited the correct guide. Two
+  OpenRouter answers (furnished holiday let; penalty for a non-dwelling) each had one sentence citing
+  the wrong guide and still count as right. A stricter rule would give 9 of 11.
 - OpenRouter failure: who enforces the non-domestic standard (the passage was not retrieved).
 
 Full answers and notes: `results/answer_check.md`, `results/answer_check_openrouter.md`. The

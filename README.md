@@ -202,6 +202,10 @@ say, because the passage naming Local Weights and Measures Authorities was not a
 On the minimum rating for domestic lettings, this model gave E from the exemptions guidance, where
 `qwen2.5:7b` refused.
 
+Citations were marked as right when the answer mainly cited the correct guide. Two answers (furnished
+holiday let; penalty for a non-dwelling) each had one sentence citing the wrong guide, and still
+count as right; the notes in the report record this. A stricter rule would give 9 of 11.
+
 With 11 answerable questions and one run each, the difference between the models is one or two
 questions and should not be read as one model being better. Each model got a different token cap, the
 marking was not independent of AI, and the live app may behave differently. Full answers and notes:
