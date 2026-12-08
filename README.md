@@ -11,6 +11,8 @@ from those passages only, with numbered citations, and shows the passages used.
 It is a personal portfolio project, built by adapting a reused retrieval engine to this subject.
 It runs on one computer, and a demo is hosted on Streamlit Community Cloud (see [Live demo](#live-demo)).
 
+More detail: [docs/architecture.md](docs/architecture.md) and [docs/evaluation.md](docs/evaluation.md).
+
 ## Live demo
 
 **<https://epc-guidance-search.streamlit.app>**
@@ -158,7 +160,7 @@ The chunk mark was not met, so the app keeps dense search. Details:
 
 One run with `qwen2.5:7b` and dense search, on 19 questions: one answerable question from each of
 the 11 pages, and all 8 out-of-scope questions. The answers were first marked by Claude, then
-reviewed by me; the review changed no marks.
+reviewed by me.
 
 | Answerable questions (11) | Result |
 | --- | --- |
@@ -249,7 +251,7 @@ The tests use stand-ins for the models, so they do not measure search or answer 
 
 ## Docker and CI
 
-The GitHub Actions workflow (lint and tests) passed on commit `4213ea7` on 2026-12-01.
+The GitHub Actions workflow (lint and tests) passed on commit `6fe35bf` on 2026-12-03.
 **The `Dockerfile` for the API has not been built or run.**
 
 The image does not contain the data, so build the chunks and index first, then mount `data/`:
