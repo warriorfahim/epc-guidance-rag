@@ -1,9 +1,24 @@
 name: Docker
 
 on:
+  # Only run when something that goes into the image changes.
   push:
     branches: [main]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - requirements*.txt
+      - pyproject.toml
+      - src/**
+      - .github/workflows/docker.yml
   pull_request:
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - requirements*.txt
+      - pyproject.toml
+      - src/**
+      - .github/workflows/docker.yml
 
 permissions:
   contents: read
