@@ -255,8 +255,13 @@ The tests use stand-ins for the models, so they do not measure search or answer 
 
 ## Docker and CI
 
-The GitHub Actions workflow (lint and tests) passed on commit `6fe35bf` on 2026-12-03.
-**The `Dockerfile` for the API has not been built or run.**
+The GitHub Actions workflow (lint and tests) passed on commit `7a6b9fe` on 2026-12-08.
+
+A second workflow (`docker.yml`) builds the image from the `Dockerfile` and checks that `GET /health`
+returns a response. It passed on the same commit. It does not call `/ask`, so it does not show that
+the container can answer questions: the image has no `data/`, and the check uses no model. I have
+not run the container on my own computer. On pushes to `main`, the workflow also publishes the image
+to GitHub Container Registry as `ghcr.io/warriorfahim/epc-guidance-rag`.
 
 The image does not contain the data, so build the chunks and index first, then mount `data/`:
 
